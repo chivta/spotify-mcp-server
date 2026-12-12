@@ -6,10 +6,7 @@ import readline from 'node:readline';
 import { fileURLToPath, URL } from 'node:url';
 import { SpotifyApi } from '@spotify/web-api-ts-sdk';
 import open from 'open';
-import {
-  instrumentedFetch,
-  spotifyTokenRefreshFailuresTotal,
-} from './metrics.js';
+import { instrumentedFetch } from './metrics.js';
 import { getSpotifyRequestToken } from './request-context.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -174,13 +171,7 @@ function refreshSpotifyConfig(bufferMs: number): Promise<SpotifyConfig> {
         'Access token expired or missing expiration time, refreshing...',
       );
       const now = Date.now();
-      let tokens: Awaited<ReturnType<typeof refreshAccessToken>>;
-      try {
-        tokens = await refreshAccessToken(latest);
-      } catch (error) {
-        spotifyTokenRefreshFailuresTotal.inc();
-        throw error;
-      }
+      const tokens = await refreshAccessToken(latest);
       latest.accessToken = tokens.access_token;
       latest.expiresAt = now + tokens.expires_in * 1000;
       saveSpotifyConfig(latest);

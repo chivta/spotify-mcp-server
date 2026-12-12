@@ -22,11 +22,6 @@ export const spotifyApiRequestsTotal = new client.Counter({
   labelNames: ['outcome', 'status'],
 });
 
-export const spotifyTokenRefreshFailuresTotal = new client.Counter({
-  name: 'spotify_token_refresh_failures_total',
-  help: 'Total failed Spotify access token refreshes',
-});
-
 export async function instrumentedFetch(
   input: Parameters<typeof fetch>[0],
   init?: Parameters<typeof fetch>[1],
